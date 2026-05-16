@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ajay Saini — Portfolio</title>
+  <meta name="description" content="Portfolio of Ajay Saini — Web Developer & Data Enthusiast.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+   :root {
+  --bg: #0b0d10;
+  --panel: #12151a;
+  --text: #e8edf2;
+  --muted: #a7b0bb;
+  --brand: #6EE7F9;
+  --brand-2: #A78BFA;
+  --accent: #34D399;
+  --danger: #ef4444;
+  --card: #0f1216;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+:root.light {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --text: #0b0d10;
+  --muted: #5b6571;
+  --brand: #06b6d4;
+  --brand-2: #6d28d9;
+  --accent: #059669;
+  --card: #ffffff;
+  --shadow: 0 12px 24px rgba(2, 6, 23, .08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(167, 139, 250, .15), transparent 40%),
+    radial-gradient(900px 500px at 110% -20%, rgba(110, 231, 249, .15), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar */
+header.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: saturate(180%) blur(10px);
+  background: color-mix(in srgb, var(--bg), transparent 30%);
+  border-bottom: 1px solid color-mix(in srgb, var(--muted), transparent 70%);
+  transition: all 0.3s ease;
+}
+.nav-scrolled {
+  background: color-mix(in srgb, var(--bg), transparent 10%) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+.dot {
+  width: 10px; height: 10px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--brand-2), transparent 50%);
+}
+nav { display: flex; }
+nav a {
+  color: var(--muted); text-decoration: none;
+  margin: 0 6px; padding: 8px 10px; border-radius: 10px; font-size: 14px;
+  transition: all 0.2s ease;
+}
+nav a.active, nav a:hover {
+  color: var(--text); background: color-mix(in srgb, var(--panel), transparent 65%);
+}
+.actions { display: flex; gap: 8px; }
+.btn {
+  border: 1px solid color-mix(in srgb, var(--muted), transparent 60%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel), transparent 20%), color-mix(in srgb, var(--panel), transparent 5%));
+  color: var(--text); padding: 8px 12px; border-radius: 12px; cursor: pointer; font-size: 14px; transition: all 0.2s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); border: none; color: #0b0d10; font-weight: 700; }
+.btn.ghost { background: transparent; }
+
+/* Mobile menu */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+}
+
+.mobile-menu-btn span {
+  width: 30px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 10px;
+  transition: all 0.3s linear;
+  position: relative;
+  transform-origin: 1px;
+}
+
+.mobile-menu-btn.open span:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.mobile-menu-btn.open span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.mobile-menu-btn.open span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+/* Hero */
+.hero { padding: 80px 0 40px; }
+.grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--muted), transparent 70%);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+.heroCard { padding: 28px; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+.spark {
+  width: 18px; height: 18px;
+  background: conic-gradient(from 0deg, var(--brand), var(--brand-2), var(--accent), var(--brand));
+  border-radius: 999px; filter: blur(.2px);
+  animation: spin 3s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.1; margin: 12px 0 10px; }
+.tagline { font-size: 16px; color: var(--muted); }
+.hero-cta { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.badge { font-size: 12px; color: var(--text); border: 1px dashed color-mix(in srgb, var(--muted), transparent 35%); padding: 6px 10px; border-radius: 999px; }
+
+/* 📱 3D Phone Effect */
+.phone-3d {
+  perspective: 1000px;
+  display: flex; justify-content: center; align-items: center;
+  height: 100%;
+}
+.phone-3d .screen {
+  width: 230px; height: 460px;
+  border-radius: 32px;
+  background: #000;
+  border: 6px solid #333;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  transform: rotateY(-20deg) rotateX(10deg);
+  transition: transform 0.6s ease;
+  overflow: hidden;
+}
+.phone-3d .screen:hover {
+  transform: rotateY(0deg) rotateX(0deg) scale(1.05);
+}
+.phone-3d img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Sections */
+.section { padding: 40px 0; }
+.section h2 { font-size: clamp(20px, 3vw, 26px); margin: 0 0 12px; }
+.muted { color: var(--muted); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 20px; }
+.skill { padding: 20px; }
+.skill .bar {
+  background: color-mix(in srgb, var(--muted), transparent 85%);
+  border-radius: 8px;
+  height: 10px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.skill .bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  width: 0;
+  border-radius: 8px;
+  transition: width 1.5s ease-in-out;
+}
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+.project { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.project .thumb {
+  height: 180px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand), transparent 80%), color-mix(in srgb, var(--brand-2), transparent 80%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+.project .thumb::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.project:hover .thumb::after {
+  opacity: 1;
+}
+.project .body { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+.project h3 { margin: 0 0 8px; }
+.project p { margin: 0 0 15px; flex-grow: 1; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; }
+.chip {
+  background: color-mix(in srgb, var(--muted), transparent 90%);
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 12px;
+}
+
+/* Timeline */
+.timeline { margin-top: 30px; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: color-mix(in srgb, var(--muted), transparent 70%);
+}
+.titem {
+  position: relative;
+  padding-left: 40px;
+  margin-bottom: 30px;
+}
+.titem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  border: 2px solid var(--card);
+}
+.titem h4 { margin: 0 0 5px; }
+
+/* Form */
+form { display: flex; flex-direction: column; gap: 15px; }
+input, textarea {
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--muted), transparent 70%);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+textarea { min-height: 120px; resize: vertical; }
+
+/* Footer */
+footer {
+  background: var(--panel);
+  padding: 40px 0;
+  margin-top: 60px;
+  text-align: center;
+  border-top: 1px solid color-mix(in srgb, var(--muted), transparent 70%);
+}
+
+/* Animations */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Typing animation */
+.typing-container {
+  display: inline-block;
+}
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background-color: var(--brand);
+  margin-left: 2px;
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Particle background */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  opacity: 0.3;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex;
+  }
+  
+  nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background: var(--panel);
+    flex-direction: column;
+    padding: 80px 30px 30px;
+    transition: right 0.3s ease;
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+  }
+  
+  nav.open {
+    right: 0;
+  }
+  
+  nav a {
+    margin: 8px 0;
+    padding: 12px 15px;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .hero-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  
+  #contact .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.toast.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast.success {
+  border-left: 4px solid var(--accent);
+}
+
+.toast.error {
+  border-left: 4px solid var(--danger);
+}
+
+/* Loading animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  border-top-color: var(--text);
+  animation: spin 1s ease-in-out infinite;
+}
+</style>
+</head>
+
+<body>
+  <!-- Particles background -->
+  <div class="particles-container" id="particles"></div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="navbar">
+    <div class="container nav-inner">
+      <div class="brand"><span class="dot"></span><span>Ajay Saini</span></div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="navlinks">
+        <a href="#home" class="active" data-i18n="nav_home">Home</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#experience" data-i18n="nav_experience">Experience</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button class="btn" id="langToggle" title="Change Language">EN / HI</button>
+        <button class="btn" id="themeToggle" title="Light/Dark">🌗</button>
+      </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<!-- Vanta.js Network Effect -->
+<script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.net.min.js"></script>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero container">
+    <div class="grid">
+      <div class="card heroCard fade-up">
+        <div class="kicker"><span class="spark"></span>
+          <span data-i18n="kicker">Available for internships & freelance</span>
+        </div>
+        <h1 data-i18n="h1">Hi, I'm <span class="typing-container" id="typing"></span><span class="cursor"></span></h1>
+        <p class="tagline" data-i18n="tagline">Web Developer • JavaScript • Python • UI/UX curious</p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn primary" data-i18n="view_work">View my work</a>
+          <a href="#contact" class="btn ghost" data-i18n="contact_me">Contact me</a>
+          <a class="btn" href="#" id="downloadCV" data-i18n="download_cv">Download CV</a>
+        </div>
+        <div class="badges">
+          <div class="badge">🚀 <span data-i18n="badge_fast">Fast-loading</span></div>
+          <div class="badge">📱 <span data-i18n="badge_responsive">Responsive</span></div>
+          <div class="badge">🛠️ <span data-i18n="badge_clean">Clean code</span></div>
+        </div>
+      </div>
+
+      <!-- 📱 3D Phone Preview -->
+      <div class="card fade-up" style="padding:20px;overflow:hidden;display:flex;justify-content:center;align-items:center">
+        <div class="phone-3d">
+          <div class="screen">
+            <img src="img/AJAY.jpg" alt="Developer working on code editor with modern interface">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section container fade-up">
+    <h2 data-i18n="about_title">About me</h2>
+    <p class="muted" data-i18n="about_text">I'm a developer focused on building practical, user-friendly web apps. I
+      enjoy turning ideas into products and I learn by building — hacky prototypes to polished features.</p>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+<section id="projects" class="section container fade-up">
+  <h2 data-i18n="projects_title">Featured Projects</h2>
+  <p class="muted" data-i18n="projects_sub">
+    Real-world full stack projects based on my practical learning.
+  </p>
+
+  <div class="projects">
+
+    <!-- PROJECT 1 -->
+    <article class="card project">
+      <div class="thumb">Django E-Commerce</div>
+
+      <div class="body">
+        <h3>E-Commerce Website</h3>
+
+        <p class="muted">
+          Full-stack Django based e-commerce website with authentication,
+          cart system, checkout flow and admin management.
+        </p>
+
+        <div class="chips">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">SQLite</span>
+        </div>
+
+        <div class="hero-cta" style="margin-top:10px">
+          <a class="btn"
+             href="https://django-project-t2zn.onrender.com/shop/login/?next=/shop/"
+             target="_blank">
+             Live Project
+          </a>
+
+          <a class="btn ghost"
+             href="https://github.com/officealaj35-oss/django-project"
+             target="_blank">
+             GitHub
+          </a>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- PROJECT 2 -->
+    <article class="card project">
+      <div class="thumb">Local Market Delivery</div>
+
+      <div class="body">
+        <h3>Local Market Delivery Platform</h3>
+
+        <p class="muted">
+          Multi-vendor local market platform where customers can view nearby
+          products, compare prices and order from local shops.
+        </p>
+
+        <div class="chips">
+          <span class="chip">Django</span>
+          <span class="chip">Frontend</span>
+          <span class="chip">Responsive UI</span>
+          <span class="chip">Database</span>
+        </div>
+
+        <div class="hero-cta" style="margin-top:10px">
+          <a class="btn" href="#">Coming Soon</a>
+
+          <a class="btn ghost"
+             href="https://github.com/officealaj35-oss"
+             target="_blank">
+             GitHub
+          </a>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- PROJECT 3 -->
+    <article class="card project">
+      <div class="thumb">Frontend Portfolio</div>
+
+      <div class="body">
+        <h3>Modern Portfolio Website</h3>
+
+        <p class="muted">
+          Personal responsive portfolio website with animations,
+          modern UI, dark theme and optimized frontend performance.
+        </p>
+
+        <div class="chips">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">UI Design</span>
+          <span class="chip">GitHub</span>
+        </div>
+
+        <div class="hero-cta" style="margin-top:10px">
+          <a class="btn" href="#">Live</a>
+
+          <a class="btn ghost"
+             href="https://github.com/officealaj35-oss"
+             target="_blank">
+             GitHub
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="section container fade-up">
+
+  <h2 data-i18n="skills_title">Technical Skills</h2>
+
+  <div class="skills">
+
+    <div class="card skill">
+      <strong>HTML5 / CSS3</strong>
+      <div class="bar"><i data-width="92%"></i></div>
+    </div>
+
+    <div class="card skill">
+      <strong>JavaScript</strong>
+      <div class="bar"><i data-width="85%"></i></div>
+    </div>
+
+    <div class="card skill">
+      <strong>Python</strong>
+      <div class="bar"><i data-width="82%"></i></div>
+    </div>
+
+    <div class="card skill">
+      <strong>Django</strong>
+      <div class="bar"><i data-width="80%"></i></div>
+    </div>
+
+    <div class="card skill">
+      <strong>Responsive UI Design</strong>
+      <div class="bar"><i data-width="84%"></i></div>
+    </div>
+
+    <div class="card skill">
+      <strong>Git & GitHub</strong>
+      <div class="bar"><i data-width="78%"></i></div>
+    </div>
+
+    <div class="card skill">
+      <strong>SQLite / Database</strong>
+      <div class="bar"><i data-width="72%"></i></div>
+    </div>
+
+    <div class="card skill">
+      <strong>Frontend Development</strong>
+      <div class="bar"><i data-width="88%"></i></div>
+    </div>
+
+  </div>
+</section>
+  <!-- Three.js dependency -->
+
+
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience" class="section container fade-up">
+    <h2 data-i18n="exp_title">Experience & Education</h2>
+    <div class="timeline">
+      <div class="titem">
+        <h4>Freelance Web Developer</h4>
+        <div class="muted">2024 — Present • Remote</div>
+        <p class="muted">Built small business sites, optimized performance and accessibility.</p>
+      </div>
+      <div class="titem">
+        <h4>Samyak Computer Classes</h4>
+        <div class="muted">2025 • Coding & Data Analysis</div>
+        <p class="muted">HTML, CSS, JavaScript, Python, version control, basic databases.</p>
+      </div>
+      <div class="titem">
+        <h4>Personal Projects & Open Source</h4>
+        <div class="muted">2023 — Present</div>
+        <p class="muted">Learning by building: UI components, automation scripts, demos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section container fade-up">
+    <h2 data-i18n="contact_title">Contact</h2>
+    <p class="muted" data-i18n="contact_sub">Have an opportunity or just want to say hi? Drop a message.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:18px">
+      <div class="card" style="padding:18px">
+        <form id="contactForm">
+          <input required type="text" name="name" placeholder="Your name" data-i18n-placeholder="ph_name">
+          <input required type="email" name="email" placeholder="Your email" data-i18n-placeholder="ph_email">
+          <textarea required name="message" placeholder="Your message" data-i18n-placeholder="ph_msg"></textarea>
+          <button class="btn primary" type="submit" data-i18n="send_btn">
+            <span id="submitText">Send</span>
+            <span class="loading" id="submitLoading" style="display: none;"></span>
+          </button>
+          <div id="formNote" class="muted" style="margin-top:8px"></div>
+        </form>
+      </div>
+    <div class="card" style="padding:18px">
+
+  <h3 data-i18n="links_title">Links</h3>
+
+  <p class="muted">
+    Email:
+    <a href="mailto:officealaj35@gmail.com">
+      officealaj35@gmail.com
+    </a>
+  </p>
+
+  <p class="muted">
+    GitHub:
+    <a href="https://github.com/officealaj35-oss"
+       target="_blank">
+       github.com/officealaj35-oss
+    </a>
+  </p>
+
+  <p class="muted">
+    LinkedIn:
+    <a href="https://www.linkedin.com/in/ajay-saini-a81899375/"
+       target="_blank">
+       linkedin.com/in/ajay-saini-a81899375
+    </a>
+  </p>
+
+  <p class="muted">
+    Live Project:
+    <a href="https://django-project-t2zn.onrender.com/shop/login/?next=/shop/"
+       target="_blank">
+       Django E-Commerce Website
+    </a>
+  </p>
+
+</div>
+    </div>
+  </section>
+
+  <footer class="fade-up">
+    <div class="container">
+      <p class="muted">© 2023 Ajay Saini. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    function setTheme(theme) {
+      if (theme === 'light') {
+        root.classList.add('light');
+        localStorage.setItem('theme', 'light');
+        themeToggle.textContent = '🌙';
+      } else {
+        root.classList.remove('light');
+        localStorage.setItem('theme', 'dark');
+        themeToggle.textContent = '🌞';
+      }
+    }
+
+    // Load saved theme or default dark
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = root.classList.contains('light') ? 'light' : 'dark';
+      setTheme(currentTheme === 'light' ? 'dark' : 'light');
+    });
+
+    // Simple i18n for English and Hindi
+    const translations = {
+      en: {
+        nav_home: "Home",
+        nav_about: "About",
+        nav_skills: "Skills",
+        nav_projects: "Projects",
+        nav_experience: "Experience",
+        nav_contact: "Contact",
+        kicker: "Available for internships & freelance",
+        h1: "Hi, I'm Ajay — I build clean, fast websites.",
+        tagline: "Web Developer • JavaScript • Python • UI/UX curious",
+        view_work: "View my work",
+        contact_me: "Contact me",
+        download_cv: "Download CV",
+        badge_fast: "Fast-loading",
+        badge_responsive: "Responsive",
+        badge_clean: "Clean code",
+        about_title: "About me",
+        about_text: "I'm a developer focused on building practical, user-friendly web apps. I enjoy turning ideas into products and I learn by building — hacky prototypes to polished features.",
+        skills_title: "Skills",
+        projects_title: "Featured Projects",
+        projects_sub: "A few things I've been working on recently.",
+        exp_title: "Experience & Education",
+        contact_title: "Contact",
+        contact_sub: "Have an opportunity or just want to say hi? Drop a message.",
+        ph_name: "Your name",
+        ph_email: "Your email",
+        ph_msg: "Your message",
+        send_btn: "Send",
+        links_title: "Links"
+      },
+      hi: {
+        nav_home: "होम",
+        nav_about: "मेरे बारे में",
+        nav_skills: "कौशल",
+        nav_projects: "परियोजनाएं",
+        nav_experience: "अनुभव",
+        nav_contact: "संपर्क करें",
+        kicker: "इंटर्नशिप और फ्रीलांस के लिए उपलब्ध",
+        h1: "नमस्ते, मैं अजय हूँ — मैं साफ़, तेज़ वेबसाइट बनाता हूँ।",
+        tagline: "वेब डेवलपर • जावास्क्रिप्ट • पाइथन • UI/UX उत्सुक",
+        view_work: "मेरा काम देखें",
+        contact_me: "संपर्क करें",
+        download_cv: "सीवी डाउनलोड करें",
+        badge_fast: "तेज़ लोडिंग",
+        badge_responsive: "उत्तरदायी",
+        badge_clean: "साफ़ कोड",
+        about_title: "मेरे बारे में",
+        about_text: "मैं एक डेवलपर हूँ जो व्यावहारिक, उपयोगकर्ता-अनुकूल वेब ऐप्स बनाने पर केंद्रित है। मैं विचारों को उत्पादों में बदलना पसंद करता हूँ और मैं निर्माण करके सीखता हूँ — प्रोटोटाइप से लेकर परिष्कृत फीचर्स तक।",
+        skills_title: "कौशल",
+        projects_title: "प्रमुख परियोजनाएं",
+        projects_sub: "कुछ चीजें जिन पर मैं हाल ही में काम कर रहा हूँ।",
+        exp_title: "अनुभव और शिक्षा",
+        contact_title: "संपर्क करें",
+        contact_sub: "कोई अवसर है या बस नमस्ते कहना चाहते हैं? संदेश भेजें।",
+        ph_name: "आपका नाम",
+        ph_email: "आपका ईमेल",
+        ph_msg: "आपका संदेश",
+        send_btn: "भेजें",
+        links_title: "लिंक"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function translatePage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang][key]) {
+          el.placeholder = translations[lang][key];
+        }
+      });
+    }
+
+    // Initialize language
+    translatePage(currentLang);
+
+    // Language toggle button
+    const langToggle = document.getElementById('langToggle');
+    langToggle.addEventListener('click', () => {
+      const newLang = currentLang === 'en' ? 'hi' : 'en';
+      translatePage(newLang);
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navlinks');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuBtn.classList.toggle('open');
+      navLinks.classList.toggle('open');
+      document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+    });
+
+    // Close mobile menu when clicking on links
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenuBtn.classList.remove('open');
+        navLinks.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Scroll animations
+    function checkFadeUp() {
+      const fadeUpElements = document.querySelectorAll('.fade-up');
+      fadeUpElements.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        const elementVisible = 150;
+        if (elementTop < window.innerHeight - elementVisible) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    // Navbar background on scroll
+    function handleNavbarScroll() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+    }
+
+    // Skill bar animation on scroll
+    function animateSkills() {
+      const skillBars = document.querySelectorAll('.skill .bar i');
+      const triggerBottom = window.innerHeight * 0.85;
+      
+      skillBars.forEach(bar => {
+        const barTop = bar.getBoundingClientRect().top;
+        if (barTop < triggerBottom) {
+          const width = bar.getAttribute('data-width');
+          bar.style.width = width;
+        }
+      });
+    }
+
+    // Navigation active link on scroll
+    function navHighlighter() {
+      const sections = document.querySelectorAll('section[id]');
+      let scrollY = window.pageYOffset;
+
+      sections.forEach(current => {
+        const sectionHeight = current.offsetHeight;
+        const sectionTop = current.offsetTop - 100;
+        const sectionId = current.getAttribute('id');
+
+        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+          document.querySelectorAll('nav a').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + sectionId) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }
+
+    // Typing animation
+    function initTypingAnimation() {
+      const typingElement = document.getElementById('typing');
+      const texts = ["Ajay", "a Developer", "a Problem Solver"];
+      let textIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let typingDelay = 100;
+
+      function type() {
+        const currentText = texts[textIndex];
+        
+        if (isDeleting) {
+          typingElement.textContent = currentText.substring(0, charIndex - 1);
+          charIndex--;
+          typingDelay = 50;
+        } else {
+          typingElement.textContent = currentText.substring(0, charIndex + 1);
+          charIndex++;
+          typingDelay = 100;
+        }
+
+        if (!isDeleting && charIndex === currentText.length) {
+          isDeleting = true;
+          typingDelay = 1000;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          textIndex = (textIndex + 1) % texts.length;
+          typingDelay = 500;
+        }
+
+        setTimeout(type, typingDelay);
+      }
+
+      setTimeout(type, 1000);
+    }
+
+    // Particle background
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const size = Math.random() * 5 + 2;
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const delay = Math.random() * 5;
+        const duration = Math.random() * 10 + 10;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}%`;
+        particle.style.top = `${posY}%`;
+        particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+        
+        container.appendChild(particle);
+      }
+      
+      // Add keyframes for floating animation
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes float {
+          0%, 100% { transform: translate(0, 0); }
+          25% { transform: translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px); }
+          50% { transform: translate(${Math.random() * 30 - 15}px, ${Math.random() * 30 - 15}px); }
+          75% { transform: translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px); }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type}`;
+      toast.classList.add('visible');
+      
+      setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 3000);
+    }
+
+    // Form submission
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      
+      const form = event.target;
+      const submitText = document.getElementById('submitText');
+      const submitLoading = document.getElementById('submitLoading');
+      const formNote = document.getElementById('formNote');
+      
+      // Show loading state
+      submitText.style.display = 'none';
+      submitLoading.style.display = 'inline-block';
+      formNote.textContent = '';
+      
+      // Simulate form submission
+      setTimeout(() => {
+        submitText.style.display = 'inline-block';
+        submitLoading.style.display = 'none';
+        
+        showToast('Message sent successfully!', 'success');
+        formNote.textContent = 'Thank you for your message!';
+        formNote.style.color = 'var(--accent)';
+        form.reset();
+      }, 1500);
+    }
+
+    // CV Download simulation
+    function handleCvDownload(event) {
+      event.preventDefault();
+      showToast('Downloading CV...', 'success');
+      
+      // In a real scenario, this would trigger an actual download
+      setTimeout(() => {
+        showToast('CV downloaded successfully!', 'success');
+      }, 1000);
+    }
+
+    // Initialize everything
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set up event listeners
+      window.addEventListener('scroll', () => {
+        checkFadeUp();
+        handleNavbarScroll();
+        animateSkills();
+        navHighlighter();
+      });
+      
+      document.getElementById('contactForm').addEventListener('submit', handleFormSubmit);
+      document.getElementById('downloadCV').addEventListener('click', handleCvDownload);
+      
+      // Initial checks
+      checkFadeUp();
+      handleNavbarScroll();
+      animateSkills();
+      navHighlighter();
+      initTypingAnimation();
+      createParticles();
+    });
+    // Replace particles with Vanta.js background
+VANTA.NET({
+  el: "#particles",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00,
+  color: 0x6ee7f9,         // Line color
+  backgroundColor: 0x0b0d10, // Match your dark theme background
+  points: 12.00,
+  maxDistance: 20.00,
+  spacing: 18.00
+});
+
+  </script>
+  
+</body>
+
+</html>
